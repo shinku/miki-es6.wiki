@@ -35,4 +35,4 @@ handleTextureLoaded(e){
    stage.addChild(dis);
 }
 ```
-#### [DisplayObject 参考](http://opensource.cnsuning.com/18131209/miki/wikis/displayobject)
+#### [DisplayObject 参考](https://github.com/shinku/miki-es6/wiki/DisplayObject)
