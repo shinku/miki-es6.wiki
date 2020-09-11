@@ -1,7 +1,7 @@
 ### framesSprite
-*extends*    **[DisplayObject](http://opensource.cnsuning.com/18131209/miki/wikis/displayobject)**
+*extends*    **[DisplayObject](https://github.com/shinku/miki-es6/wiki/displayobject)**
 
-framesSprite 是序列帧播放的类。继承自DisolayOject 。这也意味着他又DisplayObjcet 拥有的公开方法和属性。    
+framesSprite 是序列帧播放的类。继承自**[DisplayObject](https://github.com/shinku/miki-es6/wiki/displayobject)** 。这也意味着他又DisplayObjcet 拥有的公开方法和属性。    
 #### 方法们
 
 * **addTag (texure:texture,tagename:string)**
