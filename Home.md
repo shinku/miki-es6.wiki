@@ -49,3 +49,65 @@ miki中有3个重要的模块：
 + 以DisplayObjectContainer为主并在此基础上扩展的"显示列表系统"
 + resource 素材管理系统
 + render 渲染系统。
+
+##### 一般游戏的初始化流程包含：
+
+- 素材管理系统用于加载游戏需要的相关素材。
+- 显示列表内的元素调用素材管理系统中的素材与之绑定。
+- 最终再交由render系统渲染。
+
+模块与模块之间会通过其依赖的shinEventDispatcher （自定义事件）进行消息的传递。
+如果遇到 ShinEvent 或者 ShinEventDispatcher 模块找不到的情况出现，可以先执行下面的代码安装依赖：
+```
+npm install --save shinevent
+```
+所以一套完整的游戏执行流程大致如下:
+```javascript
+import {miki,resource,stage,frameSprite,sprite,textField} from '@/lib/MIKI/index.js'
+......
+//监听resource 的资源载入事件
+ resource.RES.addEventListener('loading',this.handleLoading,this);
+//监听resource 的资源加载完成事件
+ resource.RES.addEventListener('loaded',this.handleLoaded,this);
+//开始初始化资源配置
+this.initResource();
+......
+initResource(){
+      //加载818/boom下的9张图片作为素材
+     for(var i=1;i<=9;i+=2){
+            //因为融合和vue的脚手架，所以可以直接用require作为资源载入的路径，并配置上资源名称以及资源的组别
+            resource.RES.pushResource(require(`../../../assets/farm/818/boom/boom${i}.png`),`boom${i}`,'boom');
+        }
+    //素材开始i加载
+    resource.RES.load();
+}
+handleLoading(e){
+   //e.data 为资源的加载进度
+    console.log(e.data)
+}
+handleLoaded(e)
+{
+  //游戏开始执行渲染
+   miki.render();
+   //新建序列帧播放对象
+   const boom=new frameSprite();
+   //根据资源组别名称获取名为boom的资源列表
+   const boom_textures=resource.getResourceByGroupName('boom');
+     //怎加播放名为playname的播放标签
+    boom.addTagByGroup(boom_textures,'playme');
+    boom.addEventListener('addedtostage',this.handleBoomAdded,this);
+    //miki中的stage 为全局舞台，添加boom元素。boom在被添加至stage的同时会触发  addedtostage 事件。
+    stage.addChild(boom);
+   boom.x=100;
+   boom.y=100;
+}
+
+handleBoomAdded(e)
+{
+    //  boomAdded后播放playme标签
+   e.currantTarget.playTagName('playme');
+}
+```
+以上就往画面中新增加了一名为boom的序列帧播放元件，序列帧一共9帧。  
+页面上所有可是元素可以通过addChild或者removeChild的方法实现增加和删除功能  
+后面的wiki将重点讲述 显示列表系统的相关属性和方法   
