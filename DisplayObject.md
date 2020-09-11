@@ -25,4 +25,4 @@ handleTextureLoaded(e){
 往stage ，中增加新建的元素  
 stage  是一个全局的DisplayObjectContainer 对象。所以可以通过addChild的方法怎加显示元素。  
   
-[textureloader参考] (http://opensource.cnsuning.com/18131209/miki/wikis/textureloader)
+[textureloader参考] (https://github.com/shinku/miki-es6/wiki/textureloader)
