@@ -2,7 +2,7 @@
 *extends* **ShinEventDispatcher**  
 资源载入类:  
 resource 用于在创建游戏场景之前，预加载素材场景是用到。一般用于在
-miki init之后。miki的render 之前。例如[首页案例](http://opensource.cnsuning.com/18131209/miki/wikis/home)  
+miki init之后。miki的render 之前。例如[首页案例](https://github.com/shinku/miki-es6/wiki/home)  
  #### 方法们
 * **getResourceByName(name:string)**:texture  
 static 方法.根据素材名称获取贴图素材
