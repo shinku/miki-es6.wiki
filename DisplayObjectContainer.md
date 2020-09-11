@@ -63,8 +63,8 @@
 * **removeAllChild()**  
 删除所有的子元素
 
-* **localToGlobal(p:[mikipoint](http://opensource.cnsuning.com/18131209/miki/wikis/mikipoint))**:[mikipoint](http://opensource.cnsuning.com/18131209/miki/wikis/mikipoint)  
+* **localToGlobal(p:[mikipoint](https://github.com/shinku/miki-es6/wiki/mikipoint))**:[mikipoint](https://github.com/shinku/miki-es6/wiki/mikipoint)  
 当前元素内局部坐标转化为舞台全局坐标
 
-* **globalToLocal(p:[mikipoint](http://opensource.cnsuning.com/18131209/miki/wikis/mikipoint))**:[mikipoint](http://opensource.cnsuning.com/18131209/miki/wikis/mikipoint)  
+* **globalToLocal(p:[mikipoint](https://github.com/shinku/miki-es6/wiki/mikipoint))**:[mikipoint](https://github.com/shinku/miki-es6/wiki/mikipoint)  
 全局坐标转化为当前元素的局部坐标（未完成）
