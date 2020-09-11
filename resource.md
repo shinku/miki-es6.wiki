@@ -9,7 +9,7 @@ static 方法.根据素材名称获取贴图素材
 * **getResourceByGroupName(name:string)**:array  
 static 方法.根据素材名称获取贴图素材的数组
 * **RES**  
-set/get 方法。miki一开始设计的目的是考虑到小程序资源的加载，所以留了这个资源的分支项。目前只支持常规H5的资源管理，RES先保留。默认是一个[H5resource](http://opensource.cnsuning.com/18131209/miki/wikis/h5resource)对象
+set/get 方法。miki一开始设计的目的是考虑到小程序资源的加载，所以留了这个资源的分支项。目前只支持常规H5的资源管理，RES先保留。默认是一个[H5resource](https://github.com/shinku/miki-es6/wiki/h5resource)对象
 
 #### sample
 ```javascript
@@ -31,4 +31,4 @@ handleLoaded(e){
    console.log('resources loaded');
 }
 ```
-以上素材的初始化之后，就可以用在[frameSprite](http://opensource.cnsuning.com/18131209/miki/wikis/framessprite) 对象中，获取贴图，并给资源加上特定的序列帧标签项，供序列帧播放
+以上素材的初始化之后，就可以用在[frameSprite](https://github.com/shinku/miki-es6/wiki/framessprite) 对象中，获取贴图，并给资源加上特定的序列帧标签项，供序列帧播放
